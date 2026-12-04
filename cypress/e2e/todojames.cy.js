@@ -18,7 +18,7 @@ describe('ToDo Simple Test', () => {
         cy.get('footer p').should('be.visible').and('have.text', 'Double-click to edit a toodo'); // tinklapyje gramatine klaida frazėje "... toodo" vietoj "todo"!
         cy.get('input.new-todo').should('be.visible').and('have.attr', 'placeholder', `What need's to be done?`);
 
-        ['first entry', 'second entry', 'fourth entry'].forEach(e => {cy.get('input.new-todo').type(`${e}{enter}`)});
+        ['first entry', 'second entry', 'fourth entry'].forEach(e => { cy.get('input.new-todo').type(`${e}{enter}`) });
         cy.get('ul.todo-list li').should('have.length.greaterThan', 0);
 
     });
@@ -41,7 +41,7 @@ describe('ToDo Simple Test', () => {
     it('Sessions', () => {
         cy.session('sesija', () => {
             cy.visit('https://todolist.james.am/#/');
-            cy.get('input.new-todo').type('sesija wow{enter}');            
+            cy.get('input.new-todo').type('sesija wow{enter}');
         })
     });
 
