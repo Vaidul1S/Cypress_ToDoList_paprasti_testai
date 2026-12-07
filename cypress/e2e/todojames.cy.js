@@ -15,9 +15,9 @@ describe('ToDo Simple Test', () => {
         cy.visit('https://todolist.james.am/#/');
         cy.get('header').should('be.visible');
         cy.get('header h1').should('be.visible');
-        cy.get('footer p').should('be.visible').and('have.text', 'Double-click to edit a toodo'); // tinklapyje gramatine klaida frazėje "... toodo" vietoj "todo"!
+        // tinklapyje gramatine klaida frazėje "... toodo" vietoj "todo"!
+        cy.get('footer p').should('be.visible').and('have.text', 'Double-click to edit a toodo'); 
         cy.get('input.new-todo').should('be.visible').and('have.attr', 'placeholder', `What need's to be done?`);
-
         ['first entry', 'second entry', 'fourth entry'].forEach(e => { cy.get('input.new-todo').type(`${e}{enter}`) });
         cy.get('ul.todo-list li').should('have.length.greaterThan', 0);
     });
@@ -31,7 +31,6 @@ describe('ToDo Simple Test', () => {
         // cy.getCookie('test1').should('exist');
         // cy.getCookie('test2').should('exist');
         // cy.getCookie('test3').should('exist');
-
         cy.getAllCookies().should('exist');
         cy.clearAllCookies();
     });
@@ -45,7 +44,8 @@ describe('ToDo Simple Test', () => {
 
     it('fancy command', () => {
         cy.addToDos('test', 'sName');
-        // cy.addToDos2('test2'); be sesijos, butina visit vel rasyt, nes po sesijos imituojamas svetaines uzdarymas arba galima i beforeEach isirasyti visist
+        // cy.addToDos2('test2'); be sesijos, butina visit vel rasyt, nes po sesijos imituojamas svetaines uzdarymas 
+        // arba galima i beforeEach isirasyti visist
         cy.visit('https://todolist.james.am/#/');
         cy.get('ul.todo-list li').should('have.length.greaterThan', 0);
     });
