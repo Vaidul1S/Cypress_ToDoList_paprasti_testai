@@ -20,7 +20,6 @@ describe('ToDo Simple Test', () => {
 
         ['first entry', 'second entry', 'fourth entry'].forEach(e => { cy.get('input.new-todo').type(`${e}{enter}`) });
         cy.get('ul.todo-list li').should('have.length.greaterThan', 0);
-
     });
 
     it('Cookies', () => {
@@ -29,7 +28,6 @@ describe('ToDo Simple Test', () => {
         cy.setCookie('test2', 'test2');
         cy.setCookie('test3', '{user: test3}');
         cy.reload();
-
         // cy.getCookie('test1').should('exist');
         // cy.getCookie('test2').should('exist');
         // cy.getCookie('test3').should('exist');
