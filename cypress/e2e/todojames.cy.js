@@ -48,7 +48,6 @@ describe('ToDo Simple Test', () => {
         // cy.addToDos2('test2'); be sesijos, butina visit vel rasyt, nes po sesijos imituojamas svetaines uzdarymas arba galima i beforeEach isirasyti visist
         cy.visit('https://todolist.james.am/#/');
         cy.get('ul.todo-list li').should('have.length.greaterThan', 0);
-
-    })
+    });
 
 });
